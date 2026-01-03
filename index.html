@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sam's Positioning Lesson</title>
+    <style>
+        /* --- GENERAL STYLING --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            padding-bottom: 1000px; /* This makes the page long so Sam can scroll */
+        }
+
+        .container {
+            width: 80%;
+            margin: 80px auto;
+            background: white;
+            padding: 20px;
+            border: 2px solid #333;
+        }
+
+        .box {
+            width: 200px;
+            height: 100px;
+            margin-bottom: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* --- 1. FIXED POSITION --- */
+        /* This stays in the same place even when you scroll. Great for navbars! */
+        .fixed-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background-color: #333;
+            z-index: 100;
+        }
+
+        /* --- 2. STATIC POSITION --- */
+        /* This is the default. It just sits in the normal order of the page. */
+        .static-box {
+            position: static;
+            background-color: #888;
+        }
+
+        /* --- 3. RELATIVE POSITION --- */
+        /* This moves the box slightly from where it would normally be. 
+           Notice how it leaves a "ghost" space where it used to sit. */
+        .relative-box {
+            position: relative;
+            top: 20px;
+            left: 50px;
+            background-color: #3498db;
+        }
+
+        /* --- 4. ABSOLUTE POSITION --- */
+        /* Absolute boxes fly around! They position themselves relative 
+           to the nearest "Relative" parent. */
+        .parent-container {
+            position: relative; /* This acts as the anchor for the absolute child */
+            height: 200px;
+            background-color: #eee;
+            border: 1px dashed #333;
+            margin-top: 40px;
+        }
+
+        .absolute-box {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 100px;
+            height: 50px;
+            background-color: #e67e22;
+        }
+
+        /* --- 5. STICKY POSITION --- */
+        /* This acts like a normal box until you scroll past it, then it "sticks" to the top! */
+        .sticky-box {
+            position: sticky;
+            top: 50px; /* Sticks just below the fixed navbar */
+            background-color: #27ae60;
+            width: 100%;
+            height: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Navbar -->
+    <div class="fixed-nav">
+        <p style="margin: 15px;">SAM'S NAVIGATION (Fixed Position)</p>
+    </div>
+
+    <div class="container">
+        <h1>Help Sam with CSS Positions</h1>
+        <p>Scroll down to see how <b>Fixed</b> and <b>Sticky</b> behave!</p>
+
+        <!-- Static -->
+        <h3>1. Static</h3>
+        <div class="box static-box">I am Static (Default)</div>
+
+        <!-- Relative -->
+        <h3>2. Relative</h3>
+        <div class="box relative-box">I am Relative (Moved 20px down, 50px right)</div>
+
+        <!-- Sticky -->
+        <h3>3. Sticky</h3>
+        <div class="sticky-box">I am Sticky! (I'll stay at the top when you scroll)</div>
+
+        <!-- Absolute -->
+        <h3>4. Absolute</h3>
+        <p>This Orange box is <b>Absolute</b> inside the Grey <b>Relative</b> box.</p>
+        <div class="parent-container">
+            Relative Parent
+            <div class="absolute-box">Absolute Child</div>
+        </div>
+
+        <div style="margin-top: 100px;">
+            <h3>Keep scrolling...</h3>
+            <p>See how the Green box sticks and the Black navbar stays at the top?</p>
+        </div>
+    </div>
+
+</body>
+</html>
